@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Insurance Policy Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: linear-gradient(to bottom right, #1a202c, #1f2735);
+            background-attachment: fixed;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+        }
+
+        header {
+            background-color: #2d3748;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom-left-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            z-index: 10;
+            position: relative;
+        }
+        @media (min-width: 768px) {
+            header {
+                padding-left: 2.5rem;
+                padding-right: 2.5rem;
+            }
+        }
+        header > div:first-child {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        header svg.w-8 {
+            width: 2rem;
+            height: 2rem;
+            color: #63b3ed;
+        }
+        header span.text-2xl {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .header-buttons-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .header-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background-color: #4299e1;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 0.375rem;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .header-btn:hover {
+            background-color: #3182ce;
+            transform: translateY(-2px);
+        }
+        .header-btn svg.w-5 {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        main {
+            flex-grow: 1;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            background-color: rgba(30, 41, 59, 0.7);
+            border-radius: 0.75rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (min-width: 768px) {
+            main {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            main {
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 4rem;
+                margin-top: 0;
+                margin-bottom: 0;
+                padding: 4rem;
+            }
+        }
+
+        .text-center { text-align: center; }
+        .lg\:text-left {
+            text-align: center;
+        }
+        @media (min-width: 1024px) {
+            .lg\:text-left {
+                text-align: left;
+            }
+        }
+        .max-w-md { max-width: 28rem; }
+        .lg\:mr-12 {
+            margin-right: 0;
+        }
+        @media (min-width: 1024px) {
+            .lg\:mr-12 {
+                margin-right: 3rem;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        main h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.25;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+        @media (min-width: 768px) {
+            main h1 {
+                font-size: 1.875rem;
+            }
+        }
+        main h1 span {
+            color: #63b3ed;
+        }
+        main div.flex.flex-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #cbd5e0;
+            margin-top: 1rem;
+        }
+        @media (min-width: 640px) {
+            main div.flex.flex-col {
+                flex-direction: row;
+                gap: 0;
+                margin-top: 0;
+            }
+            main div.flex.flex-col p:not(:last-child) {
+                margin-right: 1rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            main div.flex.flex-col {
+                justify-content: flex-start;
+            }
+        }
+        main p.flex {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        main svg.w-4 {
+            width: 1rem;
+            height: 1rem;
+            color: #63b3ed;
+        }
+
+        .slogan-text-highlight {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #90cdf4;
+            text-shadow: 0 0 8px rgba(99, 179, 237, 0.7);
+        }
+        main div.flex.flex-col p span {
+            text-shadow: 0 0 3px rgba(255, 255, 255, 0.2);
+        }
+
+        .image-slogan-container {
+            width: 100%;
+            max-width: 24rem;
+            text-align: center;
+        }
+        @media (min-width: 1024px) {
+            .image-slogan-container {
+                margin-left: auto;
+                text-align: left;
+            }
+        }
+        .image-slogan-container img {
+            width: 20rem;
+            height: auto;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.3s ease;
+        }
+        .image-slogan-container img:hover {
+            transform: scale(1.05);
+        }
+        @media (min-width: 1024px) {
+            .image-slogan-container img {
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+        .image-slogan-container p {
+            color: #63b3ed;
+            font-size: 0.875rem;
+            font-style: italic;
+            margin-top: 0.75rem;
+            text-shadow: 0 0 5px rgba(99, 179, 237, 0.4);
+        }
+
+        footer {
+            background-color: #2d3748;
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            text-align: center;
+            color: #a0aec0;
+            font-size: 0.75rem;
+            border-top-left-radius: 0.5rem;
+            border-top-right-radius: 0.5rem;
+            margin-top: auto;
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.15);
+        }
+        @media (min-width: 768px) {
+            footer {
+                padding-left: 2.5rem;
+                padding-right: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header>
+        <div class="flex items-center space-x-3">
+            <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.001 12.001 0 002 12c0 2.757 1.125 5.225 2.932 7.078A11.998 11.998 0 0012 22c2.972 0 5.66-1.188 7.618-3.041A12.001 12.001 0 0022 12c0-2.757-1.125-5.225-2.932-7.078z"></path>
+            </svg>
+            <span class="text-2xl font-bold text-white">InsureGo</span>
+        </div>
+        
+        <div class="header-buttons-group">
+            <a href="/login" class="header-btn">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                </svg>
+                <span>Login</span>
+            </a>
+            <a href="/register" class="header-btn">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 14v4.75A.75.75 0 0117.25 20H6.75a.75.75 0 01-.75-.75V14m11.25-.75H12m4.5 0H12m2.25-4.5a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"></path>
+                </svg>
+                <span>Register</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="text-center lg:text-left max-w-md lg:mr-12">
+            <h1 class="text-2xl md:text-3xl font-semibold leading-tight text-white mb-3">
+                Let's find you the <br><span class="text-blue-400">Best Insurance</span>
+            </h1>
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-2 sm:space-y-0 sm:space-x-4 text-sm text-gray-300 mt-4">
+                <p class="flex items-center space-x-1">
+                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="slogan-text-highlight">You Insure We Assure</span> </p>
+                <p class="flex items-center space-x-1">
+                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <span>Quick, easy & hassle free</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="w-full max-w-sm lg:ml-auto text-center lg:text-left image-slogan-container">
+            <img src="/images/ins_2.png" alt="Your insurance image" class="w-32 h-auto rounded-xl shadow-md object-cover mx-auto lg:mx-0">
+            <p class="text-gray-400 text-sm italic mt-3">
+                "Insure with us when you can. We'll be there for your family when you can't"
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 InsureGo. All rights reserved.</p>
+    </footer>
+</body>
+</html>
